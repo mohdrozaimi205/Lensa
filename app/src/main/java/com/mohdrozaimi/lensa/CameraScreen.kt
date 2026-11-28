@@ -475,7 +475,7 @@ private fun ZoomRow(cam: CameraController) {
             Box(
                 Modifier.size(if (sel) 44.dp else 36.dp).clip(CircleShape)
                     .background(if (sel) Color(0xCC000000) else Color(0x44000000))
-                    .clickable { cam.setZoom(z) },
+                    .clickable { cam.zoomTo(z) },
                 contentAlignment = Alignment.Center
             ) {
                 Text(

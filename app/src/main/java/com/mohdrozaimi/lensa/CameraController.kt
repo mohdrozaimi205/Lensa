@@ -245,7 +245,7 @@ class CameraController(private val context: Context, private val settings: AppSe
             minZoom = it.minZoomRatio
             maxZoom = it.maxZoomRatio
         } ?: run { minZoom = 1f; maxZoom = 1f }
-        setZoom(zoom)
+        zoomTo(zoom)
         readCapabilities(cam)
         applyPro()
         if (mode.isVideo) cam.cameraControl.enableTorch(flash == FlashSetting.ON && hasFlash)
@@ -314,12 +314,12 @@ class CameraController(private val context: Context, private val settings: AppSe
 
     fun refreshVideoQuality() { if (mode.isVideo && !isRecording) bind() }
 
-    fun setZoom(z: Float) {
+    fun zoomTo(z: Float) {
         zoom = z.coerceIn(minZoom, maxTotalZoom)
         camera?.cameraControl?.setZoomRatio(min(zoom, maxZoom))
     }
 
-    fun pinch(factor: Float) = setZoom(zoom * factor)
+    fun pinch(factor: Float) = zoomTo(zoom * factor)
 
     fun focusAt(x: Float, y: Float) {
         if (mode.isPro && proFocus != null) return
